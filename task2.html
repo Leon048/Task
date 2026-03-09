@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Clock</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Custom CSS */
+    body {
+      /* Gradient background matching the image */
+      background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px 0;
+    }
+
+    .header-title {
+      color: white;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .controls-container {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 15px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      color: white;
+      font-size: 0.9rem;
+      margin-bottom: 40px;
+    }
+
+    .controls-container select {
+      border-radius: 15px;
+      border: none;
+      padding: 2px 10px;
+      margin-left: 10px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .clock-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      height: 100%;
+    }
+
+    .location-text {
+      color: #556ee6;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .digital-time {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #333;
+      line-height: 1.2;
+    }
+
+    .date-text {
+      font-size: 0.75rem;
+      color: #888;
+      margin-bottom: 20px;
+    }
+
+    /* Analog clock styling */
+    .analog-clock {
+      width: 160px;
+      height: 160px;
+      border: 4px solid #556ee6;
+      border-radius: 50%;
+      margin: 0 auto;
+      position: relative;
+      background: white;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    /* Clock numbers */
+    .clock-number {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #556ee6;
+      padding-top: 5px;
+    }
+
+    .clock-number span {
+      display: inline-block;
+    }
+
+    /* Clock hands */
+    .hand {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform-origin: bottom;
+      border-radius: 5px;
+      z-index: 10;
+    }
+
+    .hour-hand {
+      width: 4px;
+      height: 45px;
+      background: #333;
+      margin-left: -2px;
+    }
+
+    .minute-hand {
+      width: 3px;
+      height: 60px;
+      background: #666;
+      margin-left: -1.5px;
+    }
+
+    .second-hand {
+      width: 2px;
+      height: 70px;
+      background: #e74c3c;
+      margin-left: -1px;
+      z-index: 11;
+    }
+
+    .center-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: #e74c3c;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="text-center">
+    <h2 class="header-title">🌍 World Clock</h2>
+    <div class="controls-container">
+      <span>Display Mode:</span>
+      <select id="displayMode">
+        <option value="both">Both</option>
+        <option value="digital">Digital</option>
+        <option value="analog">Analog</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-4 justify-content-center" id="clock-container">
+  </div>
+</div>
+
+<script>
+  // Timezone data to display
+  const timezones = [
+    { id: 'vn', label: 'VN Hanoi, Vietnam', tz: 'Asia/Ho_Chi_Minh' },
+    { id: 'mm', label: 'MM Yangon, Myanmar', tz: 'Asia/Yangon' },
+    { id: 'kr', label: 'KR Seoul, Korea', tz: 'Asia/Seoul' },
+    { id: 'jp', label: 'JP Tokyo, Japan', tz: 'Asia/Tokyo' },
+    { id: 'sg', label: 'SG Singapore', tz: 'Asia/Singapore' },
+    { id: 'my', label: 'MY Kuala Lumpur, Malaysia', tz: 'Asia/Kuala_Lumpur' }
+  ];
+
+  const container = document.getElementById('clock-container');
+
+  // Function to generate HTML for numbers on the clock face
+  function generateClockNumbers() {
+    let numbersHTML = '';
+    for (let i = 1; i <= 12; i++) {
+      numbersHTML += `
+                <div class="clock-number" style="transform: rotate(${i * 30}deg);">
+                    <span style="transform: rotate(-${i * 30}deg);">${i}</span>
+                </div>
+            `;
+    }
+    return numbersHTML;
+  }
+
+  // Initialize clock card UI
+  timezones.forEach(zone => {
+    container.innerHTML += `
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="clock-card">
+                    <div class="location-text">${zone.label}</div>
+
+                    <div class="digital-container">
+                        <div class="digital-time" id="time-${zone.id}">00:00:00</div>
+                        <div class="date-text" id="date-${zone.id}">Loading...</div>
+                    </div>
+
+                    <div class="analog-container mt-4">
+                        <div class="analog-clock">
+                            ${generateClockNumbers()}
+                            <div class="hand hour-hand" id="hour-${zone.id}"></div>
+                            <div class="hand minute-hand" id="min-${zone.id}"></div>
+                            <div class="hand second-hand" id="sec-${zone.id}"></div>
+                            <div class="center-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+  });
+
+  // Function to update time
+  function updateClocks() {
+    const now = new Date();
+
+    timezones.forEach(zone => {
+      // Digital time formatting
+      const timeOptions = { timeZone: zone.tz, hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      const dateOptions = { timeZone: zone.tz, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+
+      const timeStr = new Intl.DateTimeFormat('en-US', timeOptions).format(now);
+      const dateStr = new Intl.DateTimeFormat('en-US', dateOptions).format(now);
+
+      document.getElementById(`time-${zone.id}`).innerText = timeStr;
+      document.getElementById(`date-${zone.id}`).innerText = dateStr;
+
+      // Calculate rotation angles for analog clock hands
+      const localTime = new Date(now.toLocaleString('en-US', { timeZone: zone.tz }));
+      const h = localTime.getHours();
+      const m = localTime.getMinutes();
+      const s = localTime.getSeconds();
+
+      const hourDeg = (h % 12) * 30 + (m * 0.5); // 360/12 = 30 degrees per hour
+      const minDeg = m * 6 + (s * 0.1);          // 360/60 = 6 degrees per minute
+      const secDeg = s * 6;                      // 360/60 = 6 degrees per second
+
+      document.getElementById(`hour-${zone.id}`).style.transform = `rotate(${hourDeg}deg)`;
+      document.getElementById(`min-${zone.id}`).style.transform = `rotate(${minDeg}deg)`;
+      document.getElementById(`sec-${zone.id}`).style.transform = `rotate(${secDeg}deg)`;
+    });
+  }
+
+  // Handle display mode change event
+  document.getElementById('displayMode').addEventListener('change', function(e) {
+    const mode = e.target.value;
+    const digitals = document.querySelectorAll('.digital-container');
+    const analogs = document.querySelectorAll('.analog-container');
+
+    digitals.forEach(el => el.style.display = (mode === 'analog') ? 'none' : 'block');
+    analogs.forEach(el => el.style.display = (mode === 'digital') ? 'none' : 'block');
+  });
+
+  // Update clocks every second
+  setInterval(updateClocks, 1000);
+  updateClocks(); // Run immediately on first load
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
