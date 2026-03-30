@@ -1,0 +1,151 @@
+:root {
+    --primary-blue: #0d6efd;
+    --bg-gray: #f8f9fa;
+    --dark-header: #212529;
+    --border-color: #dee2e6;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-gray);
+}
+
+#main-header {
+    background-color: var(--dark-header);
+    color: white;
+    padding: 1rem 10%;
+    margin-bottom: 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Filter Buttons */
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border: 1px solid var(--primary-blue);
+    background: white;
+    color: var(--primary-blue);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: var(--primary-blue);
+    color: white;
+}
+
+/* Grid Layout */
+.exam-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding-bottom: 50px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.card h3 { margin: 0 0 15px 0; font-size: 1.25rem; }
+.card p { color: #666; font-size: 0.95rem; margin-bottom: 25px; min-height: 45px; }
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    opacity: 0.5;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+/* UI States */
+.hidden { display: none; }
+
+/* Exam & Result Styling */
+.quiz-container, .result-card {
+    background: white;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.progress-bar-bg { background: #e9ecef; height: 10px; border-radius: 5px; margin: 15px 0 30px; }
+.progress-bar-fill { background: var(--primary-blue); width: 10%; height: 100%; border-radius: 5px; }
+
+.option {
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover { background: #f8f9fa; }
+
+.result-card { text-align: center; }
+.emoji { font-size: 3rem; margin-bottom: 10px; }
+
+/* Selected state for options */
+.option.selected {
+    border: 2px solid #0d6efd !important;
+    background-color: #f0f7ff;
+    font-weight: 600;
+}
+
+/* Result specific styles */
+.result-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #0d6efd;
+    color: #0d6efd;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Option Hover */
+.option:hover {
+    background-color: #f8f9fa;
+    border-color: #adb5bd;
+}

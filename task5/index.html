@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Skill Exams</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="main-header">
+    <div class="header-content">
+        <h2 id="header-title">Tech Skill Exams</h2>
+    </div>
+</header>
+
+<main class="container">
+    <section id="landing-view">
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterSelection('all')">All</button>
+            <button class="filter-btn" onclick="filterSelection('java')">Java</button>
+            <button class="filter-btn" onclick="filterSelection('python')">Python</button>
+            <button class="filter-btn" onclick="filterSelection('cpp')">C++</button>
+        </div>
+
+        <div class="exam-grid">
+            <div class="card filter-item java">
+                <h3>Java Basic</h3>
+                <p>Test your fundamental knowledge of Java syntax and concepts.</p>
+                <button class="btn-primary" onclick="goToExam('Java Basic')">Take Exam</button>
+            </div>
+            <div class="card filter-item java">
+                <h3>Java Intermediate</h3>
+                <p>Challenge yourself with object-oriented and collection-based questions.</p>
+                <button class="btn-primary" onclick="goToExam('Java Intermediate')">Take Exam</button>
+            </div>
+            <div class="card filter-item java">
+                <h3>Java Advanced</h3>
+                <p>Test advanced Java skills like Streams, Concurrency, and Spring Boot.</p>
+                <button class="btn-primary" onclick="goToExam('Java Advanced')">Take Exam</button>
+            </div>
+
+            <div class="card filter-item python">
+                <h3>Python Basic</h3>
+                <p>Start your Python journey with variables, loops, and conditions.</p>
+                <button class="btn-primary" onclick="goToExam('Python Basic')">Take Exam</button>
+            </div>
+            <div class="card filter-item python">
+                <h3>Python Intermediate</h3>
+                <p>Explore data structures, functions, and modules in Python.</p>
+                <button class="btn-primary" onclick="goToExam('Python Intermediate')">Take Exam</button>
+            </div>
+            <div class="card filter-item python">
+                <h3>Python Advanced</h3>
+                <p>Master advanced Python topics including OOP and decorators.</p>
+                <button class="btn-primary" onclick="goToExam('Python Advanced')">Take Exam</button>
+            </div>
+
+            <div class="card filter-item cpp">
+                <h3>C++ Basic</h3>
+                <p>Learn the basics of C++ syntax, variables, and control structures.</p>
+                <button class="btn-primary" onclick="goToExam('C++ Basic')">Take Exam</button>
+            </div>
+            <div class="card filter-item cpp">
+                <h3>C++ Intermediate</h3>
+                <p>Improve your understanding of classes, pointers, and templates.</p>
+                <button class="btn-primary" onclick="goToExam('C++ Intermediate')">Take Exam</button>
+            </div>
+            <div class="card filter-item cpp">
+                <h3>C++ Advanced</h3>
+                <p>Dive into memory management, STL, and advanced object-oriented design.</p>
+                <button class="btn-primary" onclick="goToExam('C++ Advanced')">Take Exam</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    // Filter Logic
+    function filterSelection(category) {
+        const cards = document.getElementsByClassName("filter-item");
+        const btns = document.getElementsByClassName("filter-btn");
+
+        // Set active button
+        for (let btn of btns) {
+            btn.classList.remove("active");
+            // Check if the onclick attribute contains the category string
+            if (btn.getAttribute('onclick').includes(`'${category}'`)) {
+                btn.classList.add("active");
+            }
+        }
+
+        // Show/Hide cards
+        for (let card of cards) {
+            if (category === 'all') {
+                card.style.display = "block";
+            } else {
+                card.classList.contains(category) ? card.style.display = "block" : card.style.display = "none";
+            }
+        }
+    }
+
+    // Redirect to takeExam.html with the exam name as a URL parameter
+    function goToExam(examName) {
+        window.location.href = `takeExam.html?exam=${encodeURIComponent(examName)}`;
+    }
+</script>
+</body>
+</html>

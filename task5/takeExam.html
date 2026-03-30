@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Exam - Tech Skill Exams</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="main-header">
+    <div class="header-content">
+        <h2 id="header-title">Java Basic Exam</h2>
+    </div>
+</header>
+
+<main class="container">
+    <section id="quiz-section">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <span id="question-tracker">Question 1 / 10</span>
+                <span id="percentage-tracker">10%</span>
+            </div>
+
+            <div class="progress-bar-bg">
+                <div id="progress-fill" class="progress-bar-fill" style="width: 10%;"></div>
+            </div>
+
+            <div class="question-box">
+                <h2 id="question-text">Loading question...</h2>
+                <div id="options-container" class="options-list">
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button id="prev-btn" class="btn-secondary" onclick="changeQuestion(-1)" disabled>Previous</button>
+                <button id="next-btn" class="btn-primary" onclick="changeQuestion(1)">Next</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="result-section" class="hidden">
+        <div class="result-card">
+            <div class="emoji">🎉</div>
+            <h1>Exam Completed!</h1>
+            <p>Your Score: <strong id="final-score">0 / 10</strong></p>
+            <p>Percentage: <strong id="final-percent">0%</strong></p>
+            <div class="result-actions">
+                <button class="btn-primary" onclick="window.location.href='index.html'">Back to Home</button>
+                <button class="btn-outline" onclick="location.reload()">Restart Exam</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="takeExam.js"></script>
+</body>
+</html>
