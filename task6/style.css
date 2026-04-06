@@ -1,0 +1,199 @@
+:root {
+    --primary-color: #4361ee;
+    --success-color: #2ec4b6;
+    --warning-color: #ff9f1c;
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --text-main: #2b2d42;
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header h1 {
+    text-align: center;
+    font-weight: 800;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+/* Card Style chung */
+section {
+    background: var(--card-bg);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Add Task Input Group */
+.input-group {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 0.8fr;
+    gap: 15px;
+}
+
+input {
+    padding: 12px 16px;
+    border: 2px solid transparent;
+    background: #fff;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.15);
+}
+
+#addTaskBtn {
+    background: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#addTaskBtn:hover {
+    background: #3046c4;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+}
+
+/* Task Item */
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #fff;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border-left: 5px solid var(--primary-color);
+    transition: all 0.3s;
+}
+
+.task-item:hover {
+    transform: scale(1.01);
+}
+
+.task-item.completed {
+    opacity: 0.6;
+    border-left-color: #94a3b8;
+}
+
+.btn-done {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.btn-done:hover { background: var(--success-color); color: white; }
+
+.btn-meet {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Calendar entries */
+.cal-item {
+    padding: 12px 18px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.completed-entry { background: #ecfdf5; color: #065f46; }
+.meeting-entry { background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; }
+
+/* Modal Modern */
+.modal-content {
+    border-radius: 24px;
+    padding: 35px;
+    border: none;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.modal-content h2 { margin-bottom: 25px; font-weight: 700; }
+#saveMeetingBtn {
+    background: var(--success-color);
+    margin-top: 10px;
+}
+/* Lớp nền mờ bao phủ toàn màn hình */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000; /* Đảm bảo nó luôn nằm trên cùng */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Làm tối nền xung quanh */
+    backdrop-filter: blur(5px); /* Hiệu ứng mờ nền chuẩn hiện đại */
+}
+
+/* Nội dung Modal - Căn giữa tuyệt đối */
+.modal-content {
+    background-color: #fefefe;
+    margin: 0; /* Xóa margin cũ */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Dịch chuyển ngược lại 50% kích thước chính nó để vào giữa */
+
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px; /* Giới hạn chiều rộng tối đa */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    border: none;
+}
