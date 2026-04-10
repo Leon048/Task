@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV System Viewer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+        body {
+            background: #000;
+            color: #00ffff;
+            font-family: 'JetBrains Mono', monospace;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .viewer-container {
+            height: calc(100vh - 140px);
+            border: 1px solid #004444;
+        }
+
+        .light-theme {
+            background: #f0fdfa;
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body class="p-6">
+    <div class="flex justify-between items-center mb-6 border-b border-cyan-900 pb-4">
+        <div>
+            <h1 id="viewer-title" class="text-2xl font-bold tracking-tighter uppercase">Initializing_Fetch...</h1>
+            <p id="viewer-path" class="text-xs text-cyan-700 font-bold mt-1">Path: NULL</p>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="document.body.classList.toggle('light-theme')"
+                class="border border-cyan-500 px-4 py-2 hover:bg-cyan-500 hover:text-black transition text-xs font-bold">THEME_TOGGLE</button>
+            <button onclick="window.close()"
+                class="border border-red-900 px-4 py-2 hover:bg-red-600 hover:text-white transition text-xs font-bold">TERMINATE</button>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <p class="text-[10px] uppercase mb-1">System_Stability: 98%</p>
+        <div class="w-full bg-gray-900 h-1">
+            <div class="bg-cyan-500 h-1" style="width: 98%"></div>
+        </div>
+    </div>
+
+    <div class="viewer-container w-full rounded-xl overflow-hidden bg-gray-950 shadow-2xl">
+        <iframe id="cv-frame" src="" class="w-full h-full" frameborder="0"></iframe>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const fileToLoad = params.get('file');
+
+        if (fileToLoad) {
+            document.getElementById('cv-frame').src = fileToLoad;
+            document.getElementById('viewer-path').innerText = `PATH: root/${fileToLoad}`;
+
+            const name = fileToLoad.split('/').pop().split('.')[0];
+            document.getElementById('viewer-title').innerText = `USER_PROFILE: ${name.toUpperCase()}`;
+        } else {
+            document.getElementById('viewer-title').innerText = "ERROR: ACCESS_DENIED";
+        }
+    </script>
+</body>
+
+</html>
